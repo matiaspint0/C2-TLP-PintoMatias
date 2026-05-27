@@ -18,12 +18,12 @@ export default defineEventHandler(async (event) => {
     }
 
     try {
-        // Primero eliminamos los usuarios asociados al evento para evitar errores de llave foránea
+
         await prisma.usuario.deleteMany({
             where: { eventoid: eventId }
         })
 
-        // Luego eliminamos el evento
+
         const evento = await prisma.evento.delete({
             where: { id: eventId }
         })

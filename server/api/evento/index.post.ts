@@ -11,7 +11,6 @@ export default defineEventHandler(async (event) => {
     const horaNormalizada = hora instanceof Date ? hora : new Date(hora)
     const lugarNormalizado = typeof lugar === 'string' ? lugar.trim().toLowerCase() : ''
     const imagenNormalizada = typeof imagen === 'string' ? imagen.trim() : ''
-
     const descripcionNormalizada = typeof descripcion === 'string' ? descripcion.trim() : ''
     const valorNormalizado = Number(valor)
     const cantidadPersonasNormalizado = Number(cantidadPersonas)
@@ -27,7 +26,7 @@ export default defineEventHandler(async (event) => {
         cantidadPersonas: cantidadPersonasNormalizado,
     }
 
-    // Solo agregar el id si es un número válido y mayor a 0 (evita enviar NaN al crear)
+
     if (!isNaN(idNormalizado) && idNormalizado > 0) {
         data.id = idNormalizado
     }
